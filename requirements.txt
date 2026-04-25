@@ -1,0 +1,15 @@
+# Sistema Experto en Marketing Digital
+# ====================================
+# Dependencias requeridas para ejecutar el sistema
+
+# Scraping de Instagram
+instagrapi>=2.0.0
+
+# HTTP requests
+requests>=2.28.0
+
+# Variables de entorno
+python-dotenv>=1.0.0
+
+# Encriptación de credenciales
+cryptography>=41.0.0

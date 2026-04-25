@@ -6,6 +6,84 @@ ANALIZADOR INTERACTIVO DE PERFIL DE INSTAGRAM
 Sistema Experto en Marketing Digital y Diseño de Marca Personal
 """
 
+import subprocess
+import sys
+
+# ============================================================================
+# VALIDACIÓN DE DEPENDENCIAS REQUERIDAS
+# ============================================================================
+
+def verificar_dependencia(modulo: str, paquete: str = None) -> bool:
+    """Verifica si un módulo está instalado"""
+    try:
+        __import__(modulo)
+        return True
+    except ImportError:
+        return False
+
+def instalar_dependencia(paquete: str) -> bool:
+    """Instala una dependencia usando pip"""
+    try:
+        print(f"  📦 Instalando {paquete}...", end=" ", flush=True)
+        subprocess.check_call(
+            [sys.executable, "-m", "pip", "install", paquete, "-q"],
+            stdout=subprocess.DEVNULL,
+            stderr=subprocess.DEVNULL
+        )
+        print("✅")
+        return True
+    except Exception as e:
+        print(f"❌")
+        return False
+
+def validar_dependencias_requeridas():
+    """Valida e instala dependencias requeridas"""
+    print("\n" + "="*80)
+    print("🔍 VALIDANDO DEPENDENCIAS REQUERIDAS...")
+    print("="*80)
+    
+    dependencias_requeridas = [
+        ("requests", "requests"),
+        ("instagrapi", "instagrapi"),
+    ]
+    
+    todas_instaladas = True
+    
+    for modulo, paquete in dependencias_requeridas:
+        if verificar_dependencia(modulo):
+            print(f"✅ {paquete:<20} - OK")
+        else:
+            print(f"❌ {paquete:<20} - NO ENCONTRADO")
+            todas_instaladas = False
+            
+            # Intentar instalar automáticamente
+            if instalar_dependencia(paquete):
+                print(f"   ✅ {paquete} instalado correctamente")
+            else:
+                print(f"   ⚠️ Error al instalar {paquete}")
+    
+    if not todas_instaladas:
+        print("\n" + "="*80)
+        print("⚠️ ALGUNAS DEPENDENCIAS FALTAN")
+        print("="*80)
+        print("\nInstálalas manualmente con:")
+        print("  pip install -r requirements.txt")
+        print("\nO una por una:")
+        for modulo, paquete in dependencias_requeridas:
+            if not verificar_dependencia(modulo):
+                print(f"  pip install {paquete}")
+        print("\nLuego ejecuta el programa de nuevo:")
+        print("  python3 interactive_analyzer.py")
+        print("="*80)
+        sys.exit(1)
+    
+    print("\n✅ Todas las dependencias requeridas están disponibles")
+    print("="*80 + "\n")
+
+# Validar dependencias antes de importar
+validar_dependencias_requeridas()
+
+# Ahora sí, importar módulos
 from Marketing_System import SistemaExpertoMarketing
 
 # Intentar importar módulo de scraping

@@ -93,8 +93,10 @@ class AnalizadorAvanzado:
         print("\n" + "-"*80)
         print("🎯 TIPOS DE PERFIL IDENTIFICADOS")
         print("-"*80)
-        print(f"Perfil 1: {', '.join(tipos1)}")
-        print(f"Perfil 2: {', '.join(tipos2)}")
+        tipos1_str = ', '.join(tipos1) if tipos1 else "No identificado"
+        tipos2_str = ', '.join(tipos2) if tipos2 else "No identificado"
+        print(f"Perfil 1: {tipos1_str}")
+        print(f"Perfil 2: {tipos2_str}")
         
         # Análisis fortalezas/debilidades
         print("\n" + "-"*80)

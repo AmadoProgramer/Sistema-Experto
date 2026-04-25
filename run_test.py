@@ -1,26 +1,19 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
 
-"""
-Script para probar el Sistema Experto
-"""
-
 import sys
 import os
 
-# Añadir el directorio al path
-sys.path.insert(0, '/Users/macbookpro/Documents/Nico Amado/Académico/Trabajos Universidad/Desarrollo & Programación/Sistemas Expertos/Sistema Experto')
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 
 from Marketing_System import SistemaExpertoMarketing
 
+
 def test_sistema():
-    """Prueba el sistema experto"""
-    
-    # Crear instancia
     sistema = SistemaExpertoMarketing()
-    
-    print("\n🔍 ANALIZANDO PERFIL 1: INFLUENCER EN GASTRONOMÍA\n")
-    
+
+    print("\n🔍 ANALIZANDO PERFIL: INFLUENCER EN GASTRONOMÍA\n")
+
     perfil1 = {
         "nombre": "Dannys Food",
         "niche": "gastronomia",
@@ -39,14 +32,14 @@ def test_sistema():
         "contenido_educativo": True,
         "user_generated_content": True,
         "contenido_personal": 40,
-        "tiene_enlace_tienda": False
+        "tiene_enlace_tienda": False,
     }
-    
+
     sistema.analizar_perfil(perfil1)
     sistema.generar_recomendaciones()
     sistema.mostrar_plan_accion()
-    
     return True
+
 
 if __name__ == "__main__":
     try:

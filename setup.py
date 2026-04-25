@@ -9,8 +9,9 @@ Configura todas las dependencias necesarias
 import subprocess
 import sys
 import os
+from typing import Optional
 
-def instalar_dependencia(paquete: str, nombre_display: str = None) -> bool:
+def instalar_dependencia(paquete: str, nombre_display: Optional[str] = None) -> bool:
     """Intenta instalar una dependencia usando pip"""
     if nombre_display is None:
         nombre_display = paquete

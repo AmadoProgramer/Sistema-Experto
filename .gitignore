@@ -1,0 +1,86 @@
+# ============================================================================
+# ARCHIVOS SENSIBLES - NUNCA COMMITTEAR
+# ============================================================================
+
+# 🔐 Credenciales y configuración privada
+.env
+.env.local
+.env.*.local
+instagram_config.json
+instagram_session.json
+credenciales.enc
+.encryption_key
+
+# 📊 Datos personales y reportes
+reporte*.txt
+report*.json
+analisis_*.json
+
+# 🐍 Archivos Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+build/
+develop-eggs/
+dist/
+downloads/
+eggs/
+.eggs/
+lib/
+lib64/
+parts/
+sdist/
+var/
+wheels/
+*.egg-info/
+.installed.cfg
+*.egg
+
+# 📝 Entornos virtuales
+venv/
+ENV/
+env/
+.venv
+
+# 🔧 IDE y editores
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+.DS_Store
+.project
+.pydevproject
+.settings/
+
+# 📦 Dependencias locales
+pip-log.txt
+pip-delete-this-directory.txt
+
+# 🧪 Tests y cobertura
+.tox/
+.coverage
+.coverage.*
+.cache
+nosetests.xml
+coverage.xml
+*.cover
+.hypothesis/
+.pytest_cache/
+
+# 📊 Memoria de sesión
+.python_history
+.ipython_history
+
+# 🌐 Logs
+*.log
+logs/
+
+# 💾 Archivos temporales
+*.tmp
+*.bak
+*.swp
+*~
+.#*
